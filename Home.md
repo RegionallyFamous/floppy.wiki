@@ -1,37 +1,28 @@
 # Floppy Wiki
 
-This wiki is the technical home for Floppy.
+Floppy is "Freedom for your files": a WordPress-owned file system with a native Mac companion app.
 
-The root project README is intentionally marketing-only. Use this wiki for architecture, security, sync behavior, WordPress plugin internals, macOS app details, development checks, and release work.
+This wiki holds the technical material that should not crowd the public README:
 
-## Pages
+- [Public GitHub Beta](Public-GitHub-Beta.md)
+- [WordPress Plugin](WordPress-Plugin.md)
+- [macOS App](Mac-App.md)
+- [Security And Sync](Security-And-Sync.md)
+- [Desktop Mode And Release Evidence](Desktop-Mode-Release-Evidence.md)
+- [Release Checklist](Release-Checklist.md)
+- [Known Limits](Known-Limits.md)
 
-- [Technical Architecture](Technical-Architecture)
-- [WordPress Plugin](WordPress-Plugin)
-- [macOS App](macOS-App)
-- [Security and Sync](Security-and-Sync)
-- [Development and Release](Development-and-Release)
+The root README stays focused on the story: own your data, get rid of the SaaS, and let WordPress set your files free.
 
-## Product Goal
+## Current Beta Baseline
 
-Floppy turns a WordPress site into a private, owner-controlled file home with a macOS companion app. The v1 target is personal and small-team private files, with production readiness tested toward 100k files per site.
+- Distribution is GitHub-first: plugin ZIPs and Mac artifacts are produced from this repository.
+- WordPress target: WordPress 7.0+ and PHP 8.3+.
+- Mac target: macOS 26.0+ with Swift tools 6.2 and a signing-ready File Provider extension lane.
+- Desktop Mode integration must use public `wp.desktop`, `wp.desktop.HOOKS`, and `wp.hooks` APIs only.
+- No hosted data service is part of Floppy. File bytes, metadata, diagnostics, audit logs, device state, and sync state belong to the user's WordPress site and Mac.
+- CI gates include Composer validation/audit, safe dependency freshness checks, PHP linting, WordPress PHPUnit/MySQL tests, plugin ZIP shape validation, 10k load evidence, executable Desktop Mode hook auditing, Swift build/tests, and Xcode doctor checks.
 
-## Current Distribution Strategy
+## How To Read This Wiki
 
-Floppy starts with GitHub-hosted releases:
-
-- The Mac app can guide a user through installing or activating the WordPress plugin from GitHub.
-- WordPress.org readiness remains a future packaging lane.
-- The software should never require a third-party file storage service.
-
-## Current Production Readiness Themes
-
-- private-by-default file serving
-- scoped device tokens
-- sanitized sync payloads
-- custom indexed metadata tables
-- cursor-based sync and listing
-- quota and limit enforcement
-- diagnostics and repair tooling
-- Finder-native macOS behavior
-- clear export and restore paths
+Start with [Public GitHub Beta](Public-GitHub-Beta.md) for the release shape, then use [WordPress Plugin](WordPress-Plugin.md) and [macOS App](Mac-App.md) for implementation details. [Release Checklist](Release-Checklist.md) is the practical go/no-go list for every beta.
